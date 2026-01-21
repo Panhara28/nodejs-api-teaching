@@ -1,6 +1,7 @@
 const express = require("express");
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
+const productRoutes = require("./routes/productRoutes");
 // Create Web server
 const app = express();
 
@@ -14,9 +15,10 @@ app.use((req, res, next) => {
 });
 app.use(authRoutes);
 app.use(userRoutes);
+app.use(productRoutes);
 
 // Setup web server listen on any port
 
-app.listen(8080, () => {
+app.listen(4000, () => {
   console.log("App is running on port 8080");
 });

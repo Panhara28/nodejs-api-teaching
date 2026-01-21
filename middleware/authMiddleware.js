@@ -1,17 +1,17 @@
-const userService = require("../services/userService");
-
 const authMiddleware = async (req, res, next) => {
   try {
-    const user = await userService.authenticate(
-      req.body.username,
-      req.body.password
-    );
-    req.user = user;
-    next();
+    const authHeader = req.headers.authorization || "";
+    const [scheme, token] = authHeader.split(" ");
+    if (scheme !== "Bearer" || !token) {
+      return res.status(401).json({ message: "Missing token" });
+    }
+    const jwt = require("jsonwebtoken");
+    const secret = "dev-secret";
+    const payload = jwt.verify(token, secret);
+    req.user = payload;
+    return next();
   } catch (err) {
-    const status = err.status || 500;
-    const message = err.status ? err.message : "DB error";
-    res.status(status).json({ message });
+    res.status(401).json({ message: "Invalid token" });
   }
 };
 
